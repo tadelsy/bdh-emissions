@@ -8,7 +8,7 @@ Scrollytelling feature on Brown's energy and emissions. It is plain HTML, CSS an
 | --- | --- |
 | `index.html` | Article structure and copy. Placeholder paragraphs follow an HTML comment that reads "Placeholder copy: replace with reporting". |
 | `data.js` | **All numbers.** Every value is a placeholder. Replace them here and the charts redraw. Set `placeholder: false` to hide the corner tag. |
-| `art.js` | Illustrations as layered SVG. The article uses only the campus row, whose windows light up as you scroll. The heater, fan and aircon are still here but not on the page. |
+| `art.js` | Illustrations as layered SVG. The article uses the campus row (windows light up as you scroll) and the solar array (panels light up in the strategy section). The heater, fan and aircon are still here but not on the page. |
 | `main.js` | Scroll steps, charts, scroll-linked window lighting and tooltips. |
 | `style.css` | Layout and palette (periwinkle `#E3E5FA`, butter yellow `#FFF3A6` / `#FFEA70`). |
 | `assets/*.svg` | Static exports of every illustration state, for Figma or for editors. |
@@ -23,7 +23,7 @@ Then open http://localhost:5173. Opening `index.html` straight from disk also wo
 
 ## Updating data
 
-- `goal.progress` (0–1) sets the progress meter, the "XX% of the way" label, and how many windows the strategy campus lights up. The opening campus lights every window as you scroll past it.
+- `goal.progress` (0–1) sets the progress meter and how many solar panels light up in the strategy section. The opening campus lights every window as you scroll past it.
 - `goal.baselineYear`, `goal.targetYear` and `goal.targetLabel` need to be confirmed with reporters.
 - The "Most heating in N winters" label, the % change since the first year, and the peak markers are all computed from the data.
 
