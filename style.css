@@ -1,0 +1,165 @@
+/* VOICE   newspaper feature, calm and curious; the energy is in the motion, not the type
+   IDEA    campus as a gauge: windows light up as you scroll
+   PICTURE ink-outlined row of Brown buildings
+   COLOUR  periwinkle ground, butter-yellow lines with ink outlines, amber/orange heat
+   TYPE    Georgia for headlines and reading text, Roboto Flex for labels and UI */
+:root{
+  --bg:#E3E5FA; --bg2:#D3D7F6; --card:#F7F7FE;
+  --ink:#23203A; --mute:#5A5878;
+  --peri:#B9BDF0; --peri-d:#4B4C9E; --night:#2E2A5C;
+  --y:#FFEA70; --butter:#FFF3A6; --amber:#FFC34D; --orange:#FF9A3C;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Roboto Flex",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background-color:var(--bg);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .14  0 0 0 0 .12  0 0 0 0 .23  .5 0 0 0 -.17'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+main{position:relative;z-index:1}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+
+/* ---------- hero ---------- */
+.hero-wrap{height:160vh}
+.hero{position:sticky;top:0;height:100vh;overflow:hidden;padding-bottom:7vh !important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:12vh 24px 0;gap:18px}
+.hero h1{font-size:clamp(52px,8vw,104px);line-height:1.02;letter-spacing:-.02em}
+.dek{font:italic 22px/1.45 var(--serif);max-width:640px;margin:0}
+.byline{font:15px/1.5 var(--sans);color:var(--mute);margin:0}
+.campus-art{width:min(1100px,100%);margin-top:4vh}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* ---------- prose ---------- */
+.prose{max-width:640px;margin:0 auto;padding:56px 24px}
+.prose p{font-size:19px;line-height:1.65;margin:0 0 1.1em}
+h2.sec{font-size:40px;line-height:1.1;margin-bottom:18px}
+
+/* ---------- scrolly ---------- */
+.scrolly{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:72px;max-width:1280px;margin:0 auto;padding:0 40px}
+.graphic{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.steps{padding:30vh 0 50vh}
+.step{min-height:85vh;display:flex;align-items:center}
+.card{background:#FFFFFF;color:var(--ink);padding:24px 26px;border-radius:4px}
+.card h2{font-size:34px;line-height:1.1;margin-bottom:10px}
+.card p{margin:0;font-size:18px;line-height:1.55}
+.hl-gas{background:linear-gradient(transparent 55%,var(--amber) 55%);font-weight:400}
+.hl-elec{background:linear-gradient(transparent 55%,var(--peri) 55%);font-weight:400}
+.unit{font:13px var(--sans);color:var(--mute);margin:0}
+
+.fig{position:relative;height:clamp(320px,58vh,560px)}
+.fig.tall{height:clamp(320px,62vh,600px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* chart marks */
+svg text{font-family:var(--sans)}
+.ax{stroke:var(--ink);stroke-width:1.5;stroke-linecap:square}
+.axes{pointer-events:none}
+.grid{stroke:var(--ink);stroke-opacity:.12}
+.tick{font-size:12px;fill:var(--mute)}
+.lbl{font-size:14px;font-weight:600;fill:var(--ink)}
+.area{transition:opacity .5s,fill .5s}
+.gas{fill:var(--amber)}.elec{fill:var(--peri)}
+.yline-o{fill:none;stroke:var(--ink);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.yline{fill:none;stroke:var(--y);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease}
+.dot{fill:var(--y);stroke:var(--ink);stroke-width:3}
+.lyr{transition:opacity .5s}
+
+#src .lyr-hdd{opacity:0}
+#src:not([data-step="-1"]) .draw{stroke-dashoffset:0}
+#src[data-step="1"] .elec,#src[data-step="2"] .gas{opacity:.25}
+#src[data-step="3"] .lyr-em{opacity:0}
+#src[data-step="3"] .lyr-hdd{opacity:1}
+.hbar{fill:var(--peri);transition:fill .4s}
+.hbar.peak{fill:var(--y);stroke:var(--ink);stroke-width:2.5}
+
+#imp .proj,#imp .ann{opacity:0;transition:opacity .6s}
+#imp:not([data-step="-1"]) .draw.main{stroke-dashoffset:0}
+#imp[data-step="1"] .ann,#imp[data-step="2"] .ann{opacity:1}
+#imp[data-step="2"] .proj{opacity:1}
+.proj-line{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:3 10;stroke-linecap:round}
+.target{fill:var(--card);stroke:var(--ink);stroke-width:3}
+
+/* solar bars grow */
+.sbar{fill:var(--y);stroke:var(--ink);stroke-width:2;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#sol.grown .sbar{transform:scaleY(1)}
+
+/* strategy panels */
+.meter{display:flex;flex-direction:column;gap:14px;padding:20px 0}
+.meter-track{height:22px;background:var(--card);border:2px solid var(--ink);position:relative}
+.meter-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--y);border-right:2px solid var(--ink);transition:width 1.6s cubic-bezier(.3,.7,.2,1)}
+.meter-scale{display:flex;justify-content:space-between;font:13px var(--sans);color:var(--mute)}
+#mPct{font:400 30px/1.15 var(--serif);order:-1}
+.meter{gap:18px}
+
+/* ---------- peers embed ---------- */
+.embed{max-width:760px;margin:0 auto;padding:8px 24px 32px}
+.embed-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:22px}
+.embed h3{font-size:30px;line-height:1.15}
+.toggle{display:inline-flex;padding:3px;gap:2px;background:var(--bg2);border-radius:999px}
+.toggle button{font:600 13px var(--sans);padding:6px 14px;min-height:32px;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--butter)}
+.toggle button:focus-visible{outline:3px solid var(--peri-d);outline-offset:2px}
+.bars{display:flex;flex-direction:column;gap:0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;font:15px var(--sans)}
+.row>span:first-child{text-align:right;padding-right:14px}
+.track{height:34px;position:relative;border-left:1.5px solid var(--ink)}
+.fill{position:absolute;left:0;top:5px;bottom:5px;width:0;background:var(--peri);border-radius:0 4px 4px 0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.v{position:absolute;top:50%;transform:translateY(-50%);left:0;padding-left:8px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.bars.grown .fill{width:var(--w)}
+.bars.grown .v{left:var(--w)}
+.row.brown{font-weight:600}
+.row.brown .fill{background:var(--y);box-shadow:inset 0 0 0 2px var(--ink)}
+.row.brown .v{color:var(--ink)}
+.embed .unit{margin-top:18px}
+.embed .unit{padding-left:96px}
+
+/* ---------- footer ---------- */
+.method{max-width:640px;margin:0 auto;padding:40px 24px 120px;font:14px/1.6 var(--sans);color:var(--mute);border-top:1.5px solid var(--peri)}
+.method h3{font:600 14px var(--sans);color:var(--ink);margin-bottom:6px}
+
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font:500 13px/18px var(--sans);padding:8px 12px;opacity:0;transition:opacity .12s;z-index:60;white-space:nowrap;border-radius:3px}
+#tip b{color:var(--y)}
+#tag{position:fixed;left:16px;bottom:16px;z-index:40;background:var(--ink);color:var(--butter);font:600 12px var(--sans);padding:8px 12px;border-radius:3px}
+
+/* ---------- narrow screens ---------- */
+@media (max-width:900px){
+  .scrolly{display:block;padding:0 16px}
+  .graphic{height:auto;min-height:62vh;top:0;padding:16px 0;background:var(--bg);z-index:0}
+  .steps{position:relative;z-index:2;padding:10vh 0 30vh;margin-top:-30vh}
+  .step{min-height:70vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:0s!important;animation:none!important}
+}
+
+/* only the visible layer of the sources chart takes hover */
+#src .lyr-hdd{pointer-events:none}
+#src[data-step="3"] .lyr-hdd{pointer-events:auto}
+#src[data-step="3"] .lyr-em{pointer-events:none}
+.hit{fill:transparent;cursor:crosshair;transition:fill .15s}
+.hit.alt{fill:rgba(35,32,58,.06)}
+.hit:hover{fill:rgba(35,32,58,.14)}
+/* marks sit on top of the columns but let hover pass through */
+#src .area,#src .yline,#src .yline-o,#src .dot,#src .lbl,#imp .yline,#imp .yline-o,#imp .dot,#imp .proj,#imp .ann,#imp .lbl{pointer-events:none}
+
+/* lighting: art is drawn fully lit; .off dims a window or panel */
+.win,.pnl .face,.pnl .cells{transition:fill .6s ease,stroke .6s ease}
+.win.off{fill:#17142F;filter:none}
+.pnl.off .face{fill:var(--peri-d);filter:none}
+.pnl.off .cells{stroke:var(--peri)}
+.solar-art{max-width:640px}
+
+/* strategy: three stacked blocks, each visual with its text beside it */
+#strategy{max-width:1280px;margin:0 auto;padding:40px 40px 20px;display:flex;flex-direction:column;gap:22vh}
+.block{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:72px;align-items:center}
+.block-vis{display:flex;flex-direction:column;gap:10px}
+.block-txt h2{font-size:34px;line-height:1.1;margin-bottom:10px}
+.block-txt p{margin:0;font-size:19px;line-height:1.6}
+@media (max-width:900px){#strategy{padding:24px 16px;gap:12vh}.block{grid-template-columns:1fr;gap:20px}.block-txt{order:-1}}
+
+/* ---------- hand-drawn texture: illustrations only (charts stay crisp) ---------- */
+.art svg{filter:url(#ink-art)}
+
+/* byline names: yellow marker highlight on hover */
+.byline a{text-decoration-color:var(--mute);padding:0 2px;margin:0 -2px;border-radius:2px;transition:background-color .15s,color .15s}
+.byline a:hover,.byline a:focus-visible{background:var(--y);color:var(--ink);text-decoration-color:var(--ink);outline:none}

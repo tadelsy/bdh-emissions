@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 740 246" role="img" aria-label="Rows of solar panels, 100% lit" stroke-linejoin="round" stroke-linecap="round"><g class="pnl" data-rank="0">
+        <path d="M98.16 86 V260 M169.84 86 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="86,40 214,40 198,86 70,86" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M118 40 L102 86 M150 40 L134 86 M182 40 L166 86 M78 63 H206" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="3">
+        <path d="M258.16 86 V260 M329.84000000000003 86 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="246,40 374,40 358,86 230,86" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M278 40 L262 86 M310 40 L294 86 M342 40 L326 86 M238 63 H366" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="6">
+        <path d="M418.16 86 V260 M489.84000000000003 86 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="406,40 534,40 518,86 390,86" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M438 40 L422 86 M470 40 L454 86 M502 40 L486 86 M398 63 H526" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="9">
+        <path d="M578.16 86 V260 M649.84 86 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="566,40 694,40 678,86 550,86" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M598 40 L582 86 M630 40 L614 86 M662 40 L646 86 M558 63 H686" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="1">
+        <path d="M76.36 156 V260 M153.64 156 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="62,104 200,104 184,156 46,156" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M96.5 104 L80.5 156 M131 104 L115 156 M165.5 104 L149.5 156 M54 130 H192" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="4">
+        <path d="M244.36 156 V260 M321.64 156 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="230,104 368,104 352,156 214,156" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M264.5 104 L248.5 156 M299 104 L283 156 M333.5 104 L317.5 156 M222 130 H360" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="7">
+        <path d="M412.36 156 V260 M489.64 156 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="398,104 536,104 520,156 382,156" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M432.5 104 L416.5 156 M467 104 L451 156 M501.5 104 L485.5 156 M390 130 H528" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="10">
+        <path d="M580.36 156 V260 M657.64 156 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="566,104 704,104 688,156 550,156" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M600.5 104 L584.5 156 M635 104 L619 156 M669.5 104 L653.5 156 M558 130 H696" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="2">
+        <path d="M54.56 234 V260 M137.44 234 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="38,176 186,176 170,234 22,234" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M75 176 L59 234 M112 176 L96 234 M149 176 L133 234 M30 205 H178" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="5">
+        <path d="M230.56 234 V260 M313.44 234 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="214,176 362,176 346,234 198,234" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M251 176 L235 234 M288 176 L272 234 M325 176 L309 234 M206 205 H354" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="8">
+        <path d="M406.56 234 V260 M489.44 234 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="390,176 538,176 522,234 374,234" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M427 176 L411 234 M464 176 L448 234 M501 176 L485 234 M382 205 H530" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g><g class="pnl" data-rank="11">
+        <path d="M582.56 234 V260 M665.44 234 V260" stroke="#2E2A5C" stroke-width="4" fill="none"/>
+        <polygon class="face" points="566,176 714,176 698,234 550,234" fill="#FFF3A6" stroke="#23203A" stroke-width="3"/>
+        <path d="M603 176 L587 234 M640 176 L624 234 M677 176 L661 234 M558 205 H706" stroke="#FFC34D" stroke-width="1.6" fill="none" class="cells"/></g></svg>

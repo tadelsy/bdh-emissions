@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Powering Brown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- hand-drawn texture for the illustrations: slight ink wobble plus paper grain inside the shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink-art" filterUnits="userSpaceOnUse" x="-4000" y="-200" width="9000" height="4000">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="9" result="wob"/>
+      <feDisplacementMap in="SourceGraphic" in2="wob" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="2" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 .14  0 0 0 0 .12  0 0 0 0 .23  .5 0 0 0 -.17" result="speck"/>
+      <feComposite in="speck" in2="ink" operator="in" result="grain"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="grain"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<main>
+<!-- ================= HERO ================= -->
+<div class="hero-wrap" id="heroWrap"><header class="hero">
+  <h1>Powering Brown</h1>
+  <p class="dek">Where the University’s emissions come from, how it stacks up against the Ivy League, and what it’s doing to burn less.</p>
+  <p class="byline">Reporting by <a href="#">Name Name</a> and <a href="#">Name Name</a> · Design by <a href="#">Tatiana Sy</a></p>
+  <div class="art campus-art" id="artHero"></div>
+</header></div>
+
+<!-- ================= PROSE: intro ================= -->
+<section class="prose">
+  <!-- Placeholder copy: replace with reporting -->
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud exercitation.</p>
+  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+</section>
+
+<!-- ================= 1. SOURCES (scrolly) ================= -->
+<section class="scrolly" id="sources">
+  <div class="graphic">
+    <div class="fig"><svg id="src" data-step="-1" role="img" aria-label="Brown’s emissions by source, electricity and natural gas, by year"></svg></div>
+    <p class="unit" id="srcUnit">Metric tons of CO₂e per year</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="0"><div class="card"><h2>Sources</h2><p>Brown’s emissions come from two places: the electricity it buys and the natural gas it burns. The yellow line is the total.</p></div></div>
+    <div class="step" data-step="1"><div class="card"><p><b class="hl-gas">Natural gas</b> is the bigger share. It fires the boilers that heat most of campus, and it hasn’t fallen much.</p></div></div>
+    <div class="step" data-step="2"><div class="card"><p><b class="hl-elec">Electricity</b> runs everything else: lights, labs, fans and air conditioners. Its emissions have dropped steadily.</p></div></div>
+    <div class="step" data-step="3"><div class="card"><p>Heat depends on the weather. Last winter needed the most heating of any year in the data, measured in heating degree days.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= PROSE ================= -->
+<section class="prose">
+  <!-- Placeholder copy: replace with reporting -->
+  <p>Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+  <p>Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit, etiam tempor ut ullamcorper ligula eu tempor congue.</p>
+</section>
+
+<!-- ================= 2. IMPACT (scrolly) ================= -->
+<section class="scrolly" id="impact">
+  <div class="graphic">
+    <div class="fig tall"><svg id="imp" data-step="-1" role="img" aria-label="Brown’s total emissions by year, with the path to its target"></svg></div>
+    <p class="unit">Total metric tons of CO₂e per year</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="0"><div class="card"><h2>Impact</h2><p>Add the two together and you get Brown’s total footprint, year by year.</p></div></div>
+    <div class="step" data-step="1"><div class="card"><p id="impText">Total emissions have fallen since 2015, mostly because of cleaner electricity.</p></div></div>
+    <div class="step" data-step="2"><div class="card"><p id="impGoalText">To hit its target, Brown has to keep that line falling all the way to zero.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 3. PEERS (embedded) ================= -->
+<section class="prose">
+  <h2 class="sec">Peers</h2>
+  <!-- Placeholder copy: replace with reporting -->
+  <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae ultricies eget.</p>
+</section>
+<section class="embed" id="peerBlock">
+  <div class="embed-head">
+    <h3>Emissions across the Ivy League</h3>
+    <div class="toggle" role="group" aria-label="Measure">
+      <button type="button" data-m="perStudent" aria-pressed="true">Per student</button>
+      <button type="button" data-m="total" aria-pressed="false">Total</button>
+    </div>
+  </div>
+  <div id="peers" class="bars"></div>
+  <p class="unit" id="peerUnit">Metric tons of CO₂e per student</p>
+</section>
+<section class="prose">
+  <p>Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra, vestibulum erat wisi, condimentum sed commodo vitae, ornare sit amet wisi.</p>
+</section>
+
+<!-- ================= 4. STRATEGY (three stacked blocks) ================= -->
+<section id="strategy">
+  <div class="block" id="blkSolar">
+    <div class="block-vis">
+      <div class="fig"><svg id="sol" role="img" aria-label="Dry Bridge solar output by month"></svg></div>
+      <p class="unit">Dry Bridge Solar output, MWh per month</p>
+    </div>
+    <div class="block-txt"><h2>Strategy</h2><p>Brown’s biggest clean-energy bet is the Dry Bridge Solar Project in North Kingstown. Its output peaks in summer, when the days are longest.</p></div>
+  </div>
+  <div class="block" id="blkMeter">
+    <div class="block-vis">
+      <div class="meter" id="meter">
+        <div id="mPct"></div>
+        <div class="meter-track"><div class="meter-fill" id="mFill"></div></div>
+        <div class="meter-scale"><span id="mBase">Baseline</span><span id="mTarget">Target</span></div>
+      </div>
+    </div>
+    <div class="block-txt"><p>Solar and other efforts have moved Brown part of the way toward its climate target, but not all of it.</p></div>
+  </div>
+  <div class="block" id="blkPanels">
+    <div class="block-vis">
+      <div class="art solar-art" id="artFinal"></div>
+      <p class="unit" id="finalCap"></p>
+    </div>
+    <div class="block-txt"><p>The rest means changing how campus is heated. Each lit panel here is a share of the progress so far.</p></div>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="prose">
+  <!-- Placeholder copy: replace with reporting -->
+  <p>Aenean fermentum, elit eget tincidunt condimentum, eros ipsum rutrum orci, sagittis tempus lacus enim ac dui. Donec non enim in turpis pulvinar facilisis.</p>
+</section>
+<footer class="method">
+  <h3>Methodology</h3>
+  <p>Data from Brown Facilities Management, Dry Bridge Solar output reports and peer institutions’ public sustainability reporting. Emissions are in metric tons of carbon dioxide equivalent (MTCO₂e). Heating demand is in heating degree days.</p>
+</footer>
+</main>
+
+<div id="tip" role="tooltip"></div>
+<div id="tag">Prototype · placeholder data</div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
